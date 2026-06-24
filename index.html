@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golf Matching Lip | Premium Golf Experience in Japan</title>
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --dark: #0a0f07;
+    --dark-green: #0d1a0a;
+    --mid-green: #1a2f14;
+    --accent-orange: #c8531a;
+    --white: #f5f0e8;
+    --text-muted: #a89f8c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--dark);
+    color: var(--white);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ─── LANG SWITCHER ─── */
+  .lang-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(10,15,7,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 60px;
+  }
+
+  .lang-logo {
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .lang-logo span { font-size: 1.5rem; }
+
+  .lang-nav { display: flex; align-items: center; gap: 8px; }
+
+  .lang-btn {
+    padding: 5px 16px;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .lang-btn:hover, .lang-btn.active {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+    font-weight: bold;
+  }
+
+  .nav-links { display: flex; gap: 24px; list-style: none; margin-left: 40px; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    display: flex; gap: 10px; margin-left: auto; margin-right: 20px;
+  }
+  .btn-line {
+    background: #00b900;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-member {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 8px 18px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(
+      160deg,
+      rgba(10,15,7,0.55) 0%,
+      rgba(13,26,10,0.35) 50%,
+      rgba(10,15,7,0.65) 100%
+    ),
+    url('https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 120px 80px 80px;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(transparent, var(--dark));
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    max-width: 700px;
+    margin-bottom: 22px;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 44px;
+    letter-spacing: 0.05em;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-btns { display: flex; gap: 16px; animation: fadeUp 1.1s 0.3s ease both; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 16px 36px;
+    font-size: 0.88rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-secondary {
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold);
+    background: transparent;
+    padding: 16px 36px;
+    font-size: 0.88rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover { background: rgba(201,168,76,0.1); }
+
+  /* ─── BANNER ROW ─── */
+  .banner-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 100px;
+  }
+
+  .banner-card {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .banner-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    filter: brightness(0.55);
+  }
+  .banner-card:hover img { transform: scale(1.05); }
+
+  .banner-card-content {
+    position: relative;
+    z-index: 1;
+    padding: 28px 32px;
+    width: 100%;
+  }
+
+  .banner-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .banner-title {
+    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    color: var(--gold-light);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .banner-price {
+    font-size: 2.4rem;
+    color: #fff;
+    font-weight: bold;
+  }
+  .banner-price small { font-size: 0.9rem; font-weight: normal; color: var(--text-muted); }
+
+  .banner-note {
+    font-size: 0.75rem;
+    color: var(--accent-orange);
+    margin-top: 6px;
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section {
+    padding: 100px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    padding: 100px 0;
+    background: var(--dark-green);
+  }
+  .section-full .inner { max-width: 1200px; margin: 0 auto; padding: 0 80px; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 60px;
+  }
+
+  .section-label h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,168,76,0.3);
+  }
+
+  .section-subtitle {
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-left: 12px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-img {
+    position: relative;
+  }
+  .about-img .img-fill {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    filter: brightness(0.85);
+    display: block;
+  }
+  .about-img .img-bg {
+    width: 100%;
+    height: 480px;
+    background: linear-gradient(145deg, #0d3b1a 0%, #1a6b35 35%, #2d8a4e 60%, #0a5520 80%, #071f0d 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img .img-bg::after {
+    content: '⛳';
+    position: absolute;
+    font-size: 7rem;
+    opacity: 0.08;
+    bottom: 20px; right: 30px;
+  }
+  .about-img::before {
+    content: '';
+    position: absolute;
+    inset: -12px 12px 12px -12px;
+    border: 1px solid rgba(201,168,76,0.3);
+    z-index: -1;
+  }
+
+  .about-text h3 {
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+
+  /* ─── REASON / COMPARISON TABLE ─── */
+  .table-wrap { overflow-x: auto; }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+  }
+
+  .compare-table th {
+    padding: 18px 24px;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .compare-table th.ours {
+    background: var(--accent-orange);
+    color: #fff;
+    font-size: 0.9rem;
+  }
+  .compare-table th.other { background: var(--mid-green); color: var(--text-muted); }
+
+  .compare-table td {
+    padding: 18px 24px;
+    font-size: 0.88rem;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    line-height: 1.7;
+  }
+
+  .compare-table td.category {
+    background: rgba(255,255,255,0.03);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    font-weight: 600;
+    width: 120px;
+  }
+
+  .compare-table td.ours {
+    background: rgba(200,83,26,0.08);
+    color: #fff;
+  }
+  .compare-table td.ours strong { color: var(--gold-light); }
+  .compare-table td.other { color: var(--text-muted); background: rgba(255,255,255,0.02); }
+
+  .check { color: #4caf50; font-size: 1.1rem; }
+  .cross { color: var(--text-muted); }
+
+  /* ─── FEATURES ─── */
+  .features-list { display: flex; flex-direction: column; gap: 80px; }
+
+  .feature-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .feature-item.reverse { direction: rtl; }
+  .feature-item.reverse > * { direction: ltr; }
+
+  .feature-num {
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.08);
+    line-height: 1;
+    font-family: 'Georgia', serif;
+    margin-bottom: -20px;
+  }
+
+  .feature-box {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 40px;
+    position: relative;
+  }
+  .feature-box::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 32px; right: 32px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .feature-box h3 {
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+  }
+
+  .feature-box p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+  }
+
+  .feature-img img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    filter: brightness(0.8);
+    display: block;
+  }
+  .feature-img .img-bg {
+    width: 100%;
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-img .img-bg-1 {
+    background: linear-gradient(135deg, #071a05 0%, #0f3d18 40%, #1a6b30 70%, #0c2e10 100%);
+  }
+  .feature-img .img-bg-2 {
+    background: linear-gradient(135deg, #0a1508 0%, #1e4a10 45%, #2d7a22 70%, #0d2408 100%);
+  }
+  .feature-img .img-bg-3 {
+    background: linear-gradient(135deg, #081208 0%, #173d12 45%, #266020 70%, #0a1c08 100%);
+  }
+  .feature-img .img-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(255,255,255,0.015) 30px,
+      rgba(255,255,255,0.015) 60px
+    );
+  }
+  .feature-img .img-bg .feat-icon {
+    position: absolute;
+    font-size: 5rem;
+    opacity: 0.12;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* ─── SAFETY ─── */
+  .safety-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .safety-card {
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 40px 32px;
+    text-align: center;
+    background: rgba(255,255,255,0.02);
+    transition: border-color 0.2s;
+  }
+  .safety-card:hover { border-color: var(--gold); }
+
+  .safety-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .safety-card h3 {
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+
+  .safety-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* ─── HOW TO USE ─── */
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .flow-steps::after {
+    content: '';
+    position: absolute;
+    top: 48px;
+    left: calc(12.5% + 20px);
+    right: calc(12.5% + 20px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, rgba(201,168,76,0.3) 100%);
+  }
+
+  .flow-step {
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .step-num {
+    width: 56px; height: 56px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    background: var(--dark);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title {
+    font-size: 0.88rem;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+
+  .step-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testi-card {
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 32px 28px;
+    background: rgba(255,255,255,0.02);
+    position: relative;
+  }
+
+  .testi-card::before {
+    content: '"';
+    position: absolute;
+    top: 16px; left: 24px;
+    font-size: 3rem;
+    color: rgba(201,168,76,0.2);
+    font-family: 'Georgia', serif;
+    line-height: 1;
+  }
+
+  .testi-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-bottom: 20px;
+    padding-top: 20px;
+  }
+
+  .testi-author {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── FAQ ─── */
+  .faq-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .faq-item {
+    border: 1px solid rgba(201,168,76,0.12);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .faq-item:hover { border-color: rgba(201,168,76,0.35); }
+
+  .faq-q {
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--white);
+    user-select: none;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .faq-q span.q-mark {
+    color: var(--gold);
+    font-size: 1.1rem;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  .faq-q .arrow {
+    margin-left: auto;
+    color: var(--gold);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .arrow { transform: rotate(180deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: rgba(13,26,10,0.6);
+  }
+  .faq-item.open .faq-a { max-height: 300px; }
+
+  .faq-a-inner {
+    padding: 20px 28px 24px 60px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.85;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    background: linear-gradient(
+      135deg,
+      rgba(13,26,10,0.98) 0%,
+      rgba(10,15,7,0.98) 100%
+    ),
+    url('https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?w=1200&q=80') center/cover;
+    padding: 100px 80px;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .cta-section h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--white);
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  .cta-section p {
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto 44px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #050804;
+    padding: 60px 80px 32px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand h3 {
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+
+  .footer-brand p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 300px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    margin-bottom: 10px;
+  }
+  .footer-col ul li a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-bottom p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  .social-links { display: flex; gap: 14px; }
+  .social-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+    text-transform: uppercase;
+  }
+  .social-links a:hover { color: var(--gold); }
+
+  /* ─── STICKY CTA BAR ─── */
+  .sticky-cta {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 999;
+    display: flex;
+    height: 58px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+  }
+
+  .sticky-cta button {
+    flex: 1;
+    border: none;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: filter 0.2s;
+  }
+  .sticky-cta button:hover { filter: brightness(1.1); }
+  .sticky-line { background: #00b900; color: #fff; }
+  .sticky-register { background: var(--gold); color: var(--dark); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .lang-bar { padding: 0 16px; height: 56px; }
+    .nav-links { display: none; }
+    .nav-cta { margin-right: 0; }
+    .btn-line, .btn-member { padding: 6px 12px; font-size: 0.72rem; }
+
+    .hero { padding: 100px 24px 60px; }
+    .hero h1 { font-size: 1.7rem; }
+
+    .banner-row { grid-template-columns: 1fr; }
+
+    .section { padding: 64px 24px; }
+    .section-full .inner { padding: 0 24px; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .about-img img { height: 280px; }
+
+    .feature-item { grid-template-columns: 1fr; gap: 24px; }
+    .feature-item.reverse { direction: ltr; }
+
+    .safety-grid { grid-template-columns: 1fr; }
+
+    .flow-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .flow-steps::after { display: none; }
+
+    .testi-grid { grid-template-columns: 1fr; }
+
+    .cta-section { padding: 64px 24px; }
+
+    footer { padding: 48px 24px 24px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+
+    .hero-btns { flex-direction: column; }
+    .btn-primary, .btn-secondary { text-align: center; }
+  }
+
+  /* ─── PRICING CARDS ─── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  @media (max-width: 768px) {
+    .pricing-grid { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  .pricing-card {
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 40px 32px;
+    background: rgba(255,255,255,0.02);
+    position: relative;
+  }
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+  .pricing-card.featured::before {
+    content: attr(data-badge);
+    position: absolute;
+    top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    padding: 4px 18px;
+    text-transform: uppercase;
+  }
+  .pricing-tier {
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .pricing-card h3 {
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .pricing-amount {
+    font-size: 2rem;
+    color: var(--white);
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  .pricing-amount small { font-size: 0.85rem; color: var(--text-muted); font-weight: normal; }
+  .pricing-note { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 28px; }
+  .pricing-features { list-style: none; }
+  .pricing-features li {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .pricing-features li::before { content: '✓'; color: var(--gold); flex-shrink: 0; }
+
+  /* ─── DIVIDER ─── */
+  .gold-divider {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    margin: 0 auto 40px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV BAR ─── -->
+<header class="lang-bar">
+  <div class="lang-logo">
+    <span>⛳</span>
+    Golf matching <em style="font-style:italic;color:var(--gold-light)">Lip</em>
+  </div>
+  <nav>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#reason" data-i18n="nav_reason">Why Lip</a></li>
+      <li><a href="#features" data-i18n="nav_features">Features</a></li>
+      <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
+      <li><a href="#flow" data-i18n="nav_flow">How to Join</a></li>
+      <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <div class="nav-cta">
+    <button class="btn-line" data-i18n="nav_line">💬 LINE</button>
+    <button class="btn-member" data-i18n="nav_register">👤 Register</button>
+  </div>
+  <div class="lang-nav">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('zh')">中文</button>
+    <button class="lang-btn" onclick="setLang('ja')">日本語</button>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="top">
+  <div class="hero-badge" data-i18n="hero_badge">Members-Only · Exclusive · Japan</div>
+  <h1 data-i18n="hero_h1">We Promise You an<br><em>Unforgettable Golf</em><br>Experience in Japan</h1>
+  <p class="hero-sub" data-i18n="hero_sub">Japan's first exclusive members-only golf companion matching service. Play alongside professionally screened female golfers — models, influencers, and tour players.</p>
+  <div class="hero-btns">
+    <a href="#register" class="btn-primary" data-i18n="hero_cta1">Apply for Membership</a>
+    <a href="#about" class="btn-secondary" data-i18n="hero_cta2">Learn More</a>
+  </div>
+</section>
+
+<!-- ─── BANNER ROW ─── -->
+<div class="banner-row">
+  <div class="banner-card">
+    <img src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?w=900&q=80" alt="Golf">
+    <div class="banner-card-content">
+      <div class="banner-tag" data-i18n="banner1_tag">First-Time Guarantee Plan</div>
+      <div class="banner-price">¥20,000<small data-i18n="banner1_incl"> incl. tax</small></div>
+      <div class="banner-title" data-i18n="banner1_title">Entrance + 2 months<br>+ Matching Fee</div>
+      <div class="banner-note" data-i18n="banner1_note">★ Full refund if no match found to your preference</div>
+    </div>
+  </div>
+  <div class="banner-card">
+    <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=900&q=80" alt="Golf Girls">
+    <div class="banner-card-content">
+      <div class="banner-tag">GOLF GIRLS LIST</div>
+      <div class="banner-title" data-i18n="banner2_title">Browse Our<br>Golf Companion Profiles</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─── -->
+<section class="section" id="about">
+  <div class="section-label fade-in">
+    <h2>ABOUT</h2>
+    <span class="section-subtitle" data-i18n="about_label">— About Golf Matching Lip</span>
+  </div>
+  <div class="about-grid fade-in">
+    <div class="about-img">
+      <img class="img-fill" src="https://images.unsplash.com/photo-1597048577868-60fe9be6a7c5?w=700&q=80" alt="Golf in Japan" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="img-bg" style="display:none"></div>
+    </div>
+    <div class="about-text">
+      <h3 data-i18n="about_sub">Japan's First Exclusive Golf Companion Service for International Visitors</h3>
+      <p data-i18n="about_p1">Golf Matching Lip offers something truly unprecedented — a curated, members-only golf companion service designed for discerning players visiting Japan. Every companion golfer in our network has passed strict face-to-face interviews and background screening.</p>
+      <p data-i18n="about_p2">Our partners include Instagram influencers, professional models, and certified female golfers — bringing a level of excitement and exclusivity to your round that you simply cannot find anywhere else.</p>
+      <p data-i18n="about_p3">We have adopted a fully exclusive membership + nomination system. This means you personally select your preferred companion from our profile list — and our concierge handles everything from scheduling to on-day support, so you can focus entirely on enjoying your game.</p>
+      <p data-i18n="about_p4">Not a single complaint about a matching experience to date. Your premium golf time in Japan is our promise.</p>
+      <div style="display:flex;gap:40px;margin-top:32px;">
+        <div>
+          <div style="font-size:2rem;color:var(--gold);font-weight:bold;">100<span style="font-size:1.2rem">%</span></div>
+          <div style="font-size:0.75rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;" data-i18n="stat1">Satisfaction Rate</div>
+        </div>
+        <div>
+          <div style="font-size:2rem;color:var(--gold);font-weight:bold;">0</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;" data-i18n="stat2">Complaints Recorded</div>
+        </div>
+        <div>
+          <div style="font-size:2rem;color:var(--gold);font-weight:bold;">6</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;" data-i18n="stat3">Regions Across Japan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REASON / COMPARISON ─── -->
+<div class="section-full" id="reason">
+  <div class="inner">
+    <div class="section-label fade-in">
+      <h2>REASON</h2>
+      <span class="section-subtitle" data-i18n="reason_label">— Why Choose Lip</span>
+    </div>
+    <div class="table-wrap fade-in">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="background:rgba(255,255,255,0.03);width:130px;"></th>
+            <th class="ours">⛳ Golf matching Lip</th>
+            <th class="other" data-i18n="tbl_other1">Other Service A</th>
+            <th class="other" data-i18n="tbl_other2">Other Service B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="category" data-i18n="tbl_row1_cat">Until Round Day</td>
+            <td class="ours"><strong data-i18n="tbl_row1_us_head">Full concierge support.</strong><br><span data-i18n="tbl_row1_us">Our staff liaise directly with companion candidates and handle all scheduling. Match confirmed same day — sometimes in just 1 hour.</span></td>
+            <td class="other" data-i18n="tbl_row1_a">You must contact the companion yourself. Time-consuming and awkward.</td>
+            <td class="other" data-i18n="tbl_row1_b">No personal concierge. Last-minute cancellations are frequent.</td>
+          </tr>
+          <tr>
+            <td class="category" data-i18n="tbl_row2_cat">Scheduling</td>
+            <td class="ours"><strong data-i18n="tbl_row2_us_head">Same-day available.</strong><br><span data-i18n="tbl_row2_us">Large pool of companions means we can often arrange rounds with as little as 24 hours' notice.</span></td>
+            <td class="other" data-i18n="tbl_row2_a">Must plan well in advance. Last-minute is nearly impossible.</td>
+            <td class="other" data-i18n="tbl_row2_b">Agent involvement slow. Rain cancellations without compensation.</td>
+          </tr>
+          <tr>
+            <td class="category" data-i18n="tbl_row3_cat">Usage</td>
+            <td class="ours"><strong data-i18n="tbl_row3_us_head">Nationwide. Any purpose.</strong><br><span data-i18n="tbl_row3_us">Available from Hokkaido to Okinawa. Private rounds, corporate entertainment, competitions, and travel rounds all welcome. Corporate contracts available.</span></td>
+            <td class="other" data-i18n="tbl_row3_a">Limited regional availability. Strict on purpose.</td>
+            <td class="other" data-i18n="tbl_row3_b">Tokyo only. Private rounds only.</td>
+          </tr>
+          <tr>
+            <td class="category" data-i18n="tbl_row4_cat">Satisfaction</td>
+            <td class="ours"><strong data-i18n="tbl_row4_us_head">Highest in industry.</strong><br><span data-i18n="tbl_row4_us">Zero complaints or incidents since launch. Strict screening of every member and companion ensures only quality encounters.</span></td>
+            <td class="other" data-i18n="tbl_row4_a">Fake profiles possible. Security concerns reported.</td>
+            <td class="other" data-i18n="tbl_row4_b">No ID verification. Privacy not guaranteed.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FEATURES ─── -->
+<section class="section" id="features">
+  <div class="section-label fade-in">
+    <h2>FEATURE</h2>
+    <span class="section-subtitle" data-i18n="feature_label">— Service Features</span>
+  </div>
+  <div class="features-list">
+    <div class="feature-item fade-in">
+      <div class="feature-img">
+        <img src="https://images.unsplash.com/photo-1550569650-5d1dcf9b8a31?w=700&q=80" alt="Exclusive Members" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="img-bg img-bg-1" style="display:none"><span class="feat-icon">🏌️</span></div>
+      </div>
+      <div>
+        <div class="feature-num">01</div>
+        <div class="feature-box">
+          <h3 data-i18n="feat1_title">Fully Exclusive — Members & Nomination System</h3>
+          <p data-i18n="feat1_desc">Japan's first golf companion service using a complete members + nomination model. Once a member, you personally browse and nominate the companion of your choice from our curated profiles — models, Instagram influencers, pro golfers — and our team arranges everything. Your golf experience becomes extraordinary.</p>
+        </div>
+      </div>
+    </div>
+    <div class="feature-item reverse fade-in">
+      <div class="feature-img">
+        <img src="https://images.unsplash.com/photo-1632158553213-e1e34c5b62ad?w=700&q=80" alt="Safety" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="img-bg img-bg-2" style="display:none"><span class="feat-icon">🔒</span></div>
+      </div>
+      <div>
+        <div class="feature-num">02</div>
+        <div class="feature-box">
+          <h3 data-i18n="feat2_title">Rigorous Screening — Safe & Secure for Tourists</h3>
+          <p data-i18n="feat2_desc">All members and companions undergo a face-to-face interview before registration. We maintain strict guidelines to guarantee your safety and privacy. Female staff operate the service so that both male and female clients can participate with complete confidence.</p>
+        </div>
+      </div>
+    </div>
+    <div class="feature-item fade-in">
+      <div class="feature-img">
+        <img src="https://images.unsplash.com/photo-1561016444-14f747499547?w=700&q=80" alt="Japan Golf">
+      </div>
+      <div>
+        <div class="feature-num">03</div>
+        <div class="feature-box">
+          <h3 data-i18n="feat3_title">Available Nationwide — Perfect for Japan Tourists</h3>
+          <p data-i18n="feat3_desc">Our companions are active across all of Japan — Hokkaido, Kanto (Tokyo), Kansai (Osaka/Kyoto), Chubu, Kyushu, and Okinawa. Wherever your Japan itinerary takes you, a premium golf experience is within reach. Corporate group bookings and travel packages welcome.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ─── -->
+<div class="section-full" id="pricing">
+  <div class="inner">
+    <div class="section-label fade-in">
+      <h2>PRICING</h2>
+      <span class="section-subtitle" data-i18n="price_label">— Course & Fees</span>
+    </div>
+    <div class="pricing-grid fade-in">
+      <div class="pricing-card">
+        <div class="pricing-tier" data-i18n="plan1_tier">Trial Plan</div>
+        <h3 data-i18n="plan1_name">First-Time Guarantee</h3>
+        <div class="pricing-amount">¥20,000<small data-i18n="plan_tax"> (tax incl.)</small></div>
+        <div class="pricing-note" data-i18n="plan1_note">Entrance fee + 2 months membership + 1 matching fee</div>
+        <ul class="pricing-features">
+          <li data-i18n="plan1_f1">Full-refund guarantee if no preferred match found</li>
+          <li data-i18n="plan1_f2">Access to all companion profiles</li>
+          <li data-i18n="plan1_f3">Same-day matching available</li>
+          <li data-i18n="plan1_f4">Concierge support included</li>
+        </ul>
+      </div>
+      <div class="pricing-card featured" data-badge="Most Popular">
+        <div class="pricing-tier" data-i18n="plan2_tier">Regular Plan</div>
+        <h3 data-i18n="plan2_name">Monthly Membership</h3>
+        <div class="pricing-amount">¥10,000<small data-i18n="plan_tax"> (tax incl.)</small></div>
+        <div class="pricing-note" data-i18n="plan2_note">Per month · after initial plan</div>
+        <ul class="pricing-features">
+          <li data-i18n="plan2_f1">Unlimited companion nominations</li>
+          <li data-i18n="plan2_f2">Priority scheduling</li>
+          <li data-i18n="plan2_f3">Available all regions of Japan</li>
+          <li data-i18n="plan2_f4">Corporate entertainment bookings</li>
+          <li data-i18n="plan2_f5">Dedicated concierge line</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier" data-i18n="plan3_tier">Corporate Plan</div>
+        <h3 data-i18n="plan3_name">Group & Business</h3>
+        <div class="pricing-amount" style="font-size:1.4rem;" data-i18n="plan3_amount">By Quotation</div>
+        <div class="pricing-note" data-i18n="plan3_note">Multiple rounds · group booking · contracts</div>
+        <ul class="pricing-features">
+          <li data-i18n="plan3_f1">Multiple companions per group</li>
+          <li data-i18n="plan3_f2">Business entertainment packages</li>
+          <li data-i18n="plan3_f3">Corporate contracts available</li>
+          <li data-i18n="plan3_f4">International payment options</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="section" id="testimonials">
+  <div class="section-label fade-in">
+    <h2>VOICE</h2>
+    <span class="section-subtitle" data-i18n="voice_label">— Member Testimonials</span>
+  </div>
+  <div class="testi-grid fade-in">
+    <div class="testi-card">
+      <p class="testi-text" data-i18n="testi1_text">I was visiting Tokyo for a business trip and squeezed in a round — the concierge matched me within hours. The companion was charming, spoke some English, and the course was stunning. Nothing like this exists back home.</p>
+      <div class="testi-author" data-i18n="testi1_author">40s · Male · First-time visitor from overseas</div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text" data-i18n="testi2_text">I play golf in Okinawa every year on holiday. Since I joined Lip, each round has become something I look forward to months in advance. The safety screening gives me complete peace of mind.</p>
+      <div class="testi-author" data-i18n="testi2_author">50s · M · Repeat visitor, Okinawa</div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text" data-i18n="testi3_text">Used Lip for a client entertainment golf day near Kyoto. The corporate plan was seamless — companions were professional, punctual, and added a truly memorable touch to the event. My client was very impressed.</p>
+      <div class="testi-author" data-i18n="testi3_author">40s · K · Corporate booking</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SAFETY ─── -->
+<div class="section-full" id="safety">
+  <div class="inner">
+    <div class="section-label fade-in">
+      <h2>SAFETY</h2>
+      <span class="section-subtitle" data-i18n="safety_label">— Peace of Mind</span>
+    </div>
+    <div class="safety-grid fade-in">
+      <div class="safety-card">
+        <span class="safety-icon">🔒</span>
+        <h3 data-i18n="safe1_title">Strict ID & Background Check</h3>
+        <p data-i18n="safe1_desc">Every member and companion undergoes in-person identity verification and background screening before gaining access to the platform. No anonymous or unverified accounts.</p>
+      </div>
+      <div class="safety-card">
+        <span class="safety-icon">👩‍💼</span>
+        <h3 data-i18n="safe2_title">Female-Led Operations</h3>
+        <p data-i18n="safe2_desc">The service is run by female staff, ensuring a respectful and safe environment for all participants — both female companions and male members can trust every interaction.</p>
+      </div>
+      <div class="safety-card">
+        <span class="safety-icon">📋</span>
+        <h3 data-i18n="safe3_title">Strict Code of Conduct</h3>
+        <p data-i18n="safe3_desc">All members agree to and must adhere to our comprehensive guidelines. Any violation results in immediate removal. This ensures only high-quality, respectful encounters for everyone.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── HOW TO JOIN ─── -->
+<section class="section" id="flow">
+  <div class="section-label fade-in">
+    <h2>HOW TO JOIN</h2>
+    <span class="section-subtitle" data-i18n="flow_label">— Simple 4-Step Process</span>
+  </div>
+  <div class="flow-steps fade-in">
+    <div class="flow-step">
+      <div class="step-num">01</div>
+      <div class="step-title" data-i18n="step1_title">Apply Online</div>
+      <div class="step-desc" data-i18n="step1_desc">Submit your membership application via our form or LINE. We review all applications individually.</div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">02</div>
+      <div class="step-title" data-i18n="step2_title">Browse Profiles</div>
+      <div class="step-desc" data-i18n="step2_desc">Once approved, access our exclusive companion profile list and nominate your preferred partner for your round.</div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">03</div>
+      <div class="step-title" data-i18n="step3_title">Matching & Schedule</div>
+      <div class="step-desc" data-i18n="step3_desc">Our concierge contacts your chosen companion and confirms the schedule. Same-day matching available in most cases.</div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">04</div>
+      <div class="step-title" data-i18n="step4_title">Enjoy Your Round</div>
+      <div class="step-desc" data-i18n="step4_desc">Meet at the course and enjoy your premium Japan golf experience. Our staff support you throughout the day.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<div class="section-full" id="faq">
+  <div class="inner">
+    <div class="section-label fade-in">
+      <h2>FAQ</h2>
+      <span class="section-subtitle" data-i18n="faq_label">— Frequently Asked Questions</span>
+    </div>
+    <div class="faq-list fade-in" id="faqList">
+      <!-- FAQs injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ─── CTA ─── -->
+<div class="cta-section" id="register">
+  <div class="gold-divider"></div>
+  <h2 data-i18n="cta_h2">Begin Your Exclusive<br>Japan Golf Journey</h2>
+  <p data-i18n="cta_p">Apply for membership today. Our concierge team will respond within 24 hours to guide you through the simple onboarding process.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-primary" data-i18n="cta_btn1">Apply for Membership</a>
+    <a href="#" class="btn-secondary" data-i18n="cta_btn2">Contact via LINE</a>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>⛳ Golf matching Lip</h3>
+      <p data-i18n="footer_desc">Japan's premier members-only golf companion matching service. Available nationwide — Tokyo, Osaka, Kyoto, Okinawa and beyond.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_menu">Menu</h4>
+      <ul>
+        <li><a href="#about" data-i18n="nav_about">About</a></li>
+        <li><a href="#features" data-i18n="nav_features">Features</a></li>
+        <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
+        <li><a href="#flow" data-i18n="nav_flow">How to Join</a></li>
+        <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_contact">Contact</h4>
+      <ul>
+        <li><a href="#">💬 LINE</a></li>
+        <li><a href="#">📘 Facebook</a></li>
+        <li><a href="#">📸 Instagram</a></li>
+        <li><a href="#" data-i18n="footer_inquiry">Inquiry Form</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Golf Matching Lip. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#" data-i18n="footer_for_women">For Women</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── STICKY CTA BAR ─── -->
+<div class="sticky-cta">
+  <button class="sticky-line" data-i18n="sticky_line">💬 Contact via LINE</button>
+  <button class="sticky-register" data-i18n="sticky_register">👤 Member Registration</button>
+</div>
+
+<script>
+// ─── TRANSLATIONS ───────────────────────────────────────────────────────────
+const T = {
+  en: {
+    nav_about: "About",
+    nav_reason: "Why Lip",
+    nav_features: "Features",
+    nav_pricing: "Pricing",
+    nav_flow: "How to Join",
+    nav_faq: "FAQ",
+    nav_line: "💬 LINE",
+    nav_register: "👤 Register",
+    hero_badge: "Members-Only · Exclusive · Japan",
+    hero_h1: "We Promise You an<br><em>Unforgettable Golf</em><br>Experience in Japan",
+    hero_sub: "Japan's first exclusive members-only golf companion matching service. Play alongside professionally screened female golfers — models, influencers, and tour players.",
+    hero_cta1: "Apply for Membership",
+    hero_cta2: "Learn More",
+    banner1_tag: "First-Time Guarantee Plan",
+    banner1_incl: " incl. tax",
+    banner1_title: "Entrance + 2 months<br>+ Matching Fee",
+    banner1_note: "★ Full refund if no match found to your preference",
+    banner2_title: "Browse Our<br>Golf Companion Profiles",
+    about_label: "— About Golf Matching Lip",
+    about_sub: "Japan's First Exclusive Golf Companion Service for International Visitors",
+    about_p1: "Golf Matching Lip offers something truly unprecedented — a curated, members-only golf companion service designed for discerning players visiting Japan. Every companion golfer in our network has passed strict face-to-face interviews and background screening.",
+    about_p2: "Our partners include Instagram influencers, professional models, and certified female golfers — bringing a level of excitement and exclusivity to your round that you simply cannot find anywhere else.",
+    about_p3: "We have adopted a fully exclusive membership + nomination system. This means you personally select your preferred companion from our profile list — and our concierge handles everything from scheduling to on-day support, so you can focus entirely on enjoying your game.",
+    about_p4: "Not a single complaint about a matching experience to date. Your premium golf time in Japan is our promise.",
+    stat1: "Satisfaction Rate",
+    stat2: "Complaints Recorded",
+    stat3: "Regions Across Japan",
+    reason_label: "— Why Choose Lip",
+    tbl_other1: "Other Service A",
+    tbl_other2: "Other Service B",
+    tbl_row1_cat: "Until Round Day",
+    tbl_row1_us_head: "Full concierge support.",
+    tbl_row1_us: "Our staff liaise directly with companion candidates and handle all scheduling. Match confirmed same day — sometimes in just 1 hour.",
+    tbl_row1_a: "You must contact the companion yourself. Time-consuming and awkward.",
+    tbl_row1_b: "No personal concierge. Last-minute cancellations are frequent.",
+    tbl_row2_cat: "Scheduling",
+    tbl_row2_us_head: "Same-day available.",
+    tbl_row2_us: "Large pool of companions means we can often arrange rounds with as little as 24 hours' notice.",
+    tbl_row2_a: "Must plan well in advance. Last-minute is nearly impossible.",
+    tbl_row2_b: "Agent involvement slow. Rain cancellations without compensation.",
+    tbl_row3_cat: "Usage",
+    tbl_row3_us_head: "Nationwide. Any purpose.",
+    tbl_row3_us: "Available from Hokkaido to Okinawa. Private rounds, corporate entertainment, competitions, and travel rounds all welcome. Corporate contracts available.",
+    tbl_row3_a: "Limited regional availability. Strict on purpose.",
+    tbl_row3_b: "Tokyo only. Private rounds only.",
+    tbl_row4_cat: "Satisfaction",
+    tbl_row4_us_head: "Highest in industry.",
+    tbl_row4_us: "Zero complaints or incidents since launch. Strict screening of every member and companion ensures only quality encounters.",
+    tbl_row4_a: "Fake profiles possible. Security concerns reported.",
+    tbl_row4_b: "No ID verification. Privacy not guaranteed.",
+    feature_label: "— Service Features",
+    feat1_title: "Fully Exclusive — Members & Nomination System",
+    feat1_desc: "Japan's first golf companion service using a complete members + nomination model. Once a member, you personally browse and nominate the companion of your choice from our curated profiles — models, Instagram influencers, pro golfers — and our team arranges everything. Your golf experience becomes extraordinary.",
+    feat2_title: "Rigorous Screening — Safe & Secure for Tourists",
+    feat2_desc: "All members and companions undergo a face-to-face interview before registration. We maintain strict guidelines to guarantee your safety and privacy. Female staff operate the service so that both male and female clients can participate with complete confidence.",
+    feat3_title: "Available Nationwide — Perfect for Japan Tourists",
+    feat3_desc: "Our companions are active across all of Japan — Hokkaido, Kanto (Tokyo), Kansai (Osaka/Kyoto), Chubu, Kyushu, and Okinawa. Wherever your Japan itinerary takes you, a premium golf experience is within reach. Corporate group bookings and travel packages welcome.",
+    price_label: "— Course & Fees",
+    plan1_tier: "Trial Plan",
+    plan1_name: "First-Time Guarantee",
+    plan_tax: " (tax incl.)",
+    plan1_note: "Entrance fee + 2 months membership + 1 matching fee",
+    plan1_f1: "Full-refund guarantee if no preferred match found",
+    plan1_f2: "Access to all companion profiles",
+    plan1_f3: "Same-day matching available",
+    plan1_f4: "Concierge support included",
+    plan2_tier: "Regular Plan",
+    plan2_name: "Monthly Membership",
+    plan2_note: "Per month · after initial plan",
+    plan2_f1: "Unlimited companion nominations",
+    plan2_f2: "Priority scheduling",
+    plan2_f3: "Available all regions of Japan",
+    plan2_f4: "Corporate entertainment bookings",
+    plan2_f5: "Dedicated concierge line",
+    plan3_tier: "Corporate Plan",
+    plan3_name: "Group & Business",
+    plan3_amount: "By Quotation",
+    plan3_note: "Multiple rounds · group booking · contracts",
+    plan3_f1: "Multiple companions per group",
+    plan3_f2: "Business entertainment packages",
+    plan3_f3: "Corporate contracts available",
+    plan3_f4: "International payment options",
+    voice_label: "— Member Testimonials",
+    testi1_text: "I was visiting Tokyo for a business trip and squeezed in a round — the concierge matched me within hours. The companion was charming, spoke some English, and the course was stunning. Nothing like this exists back home.",
+    testi1_author: "40s · Male · First-time visitor from overseas",
+    testi2_text: "I play golf in Okinawa every year on holiday. Since I joined Lip, each round has become something I look forward to months in advance. The safety screening gives me complete peace of mind.",
+    testi2_author: "50s · M · Repeat visitor, Okinawa",
+    testi3_text: "Used Lip for a client entertainment golf day near Kyoto. The corporate plan was seamless — companions were professional, punctual, and added a truly memorable touch to the event. My client was very impressed.",
+    testi3_author: "40s · K · Corporate booking",
+    safety_label: "— Peace of Mind",
+    safe1_title: "Strict ID & Background Check",
+    safe1_desc: "Every member and companion undergoes in-person identity verification and background screening before gaining access to the platform. No anonymous or unverified accounts.",
+    safe2_title: "Female-Led Operations",
+    safe2_desc: "The service is run by female staff, ensuring a respectful and safe environment for all participants — both female companions and male members can trust every interaction.",
+    safe3_title: "Strict Code of Conduct",
+    safe3_desc: "All members agree to and must adhere to our comprehensive guidelines. Any violation results in immediate removal. This ensures only high-quality, respectful encounters for everyone.",
+    flow_label: "— Simple 4-Step Process",
+    step1_title: "Apply Online",
+    step1_desc: "Submit your membership application via our form or LINE. We review all applications individually.",
+    step2_title: "Browse Profiles",
+    step2_desc: "Once approved, access our exclusive companion profile list and nominate your preferred partner for your round.",
+    step3_title: "Matching & Schedule",
+    step3_desc: "Our concierge contacts your chosen companion and confirms the schedule. Same-day matching available in most cases.",
+    step4_title: "Enjoy Your Round",
+    step4_desc: "Meet at the course and enjoy your premium Japan golf experience. Our staff support you throughout the day.",
+    faq_label: "— Frequently Asked Questions",
+    faq_items: [
+      ["Can international visitors join?", "Absolutely. Golf Matching Lip welcomes international members visiting Japan. Our concierge team can communicate in English and Chinese for bookings, scheduling, and support."],
+      ["How do I pay?", "We accept major international credit cards, bank transfer, and can discuss options for overseas visitors. Contact us via LINE or the inquiry form for details."],
+      ["Is there an income or asset requirement?", "For male members, we require annual income of ¥10,000,000 or more, or assets of ¥100,000,000 or more. This ensures a high-quality, trustworthy community for all members."],
+      ["Can I book for a corporate golf entertainment event?", "Yes. Corporate group bookings are fully supported. We can arrange multiple companions, coordinate with specific golf courses, and provide corporate invoicing. Please contact us for a custom quotation."],
+      ["How quickly can a match be confirmed?", "In most cases, same-day matching is possible. Advance bookings can be confirmed within hours of your enquiry."],
+      ["Is my personal information kept private?", "Completely. We never disclose your identity or personal details to other parties. All data is handled with strict confidentiality under Japanese privacy law."],
+    ],
+    cta_h2: "Begin Your Exclusive<br>Japan Golf Journey",
+    cta_p: "Apply for membership today. Our concierge team will respond within 24 hours to guide you through the simple onboarding process.",
+    cta_btn1: "Apply for Membership",
+    cta_btn2: "Contact via LINE",
+    footer_desc: "Japan's premier members-only golf companion matching service. Available nationwide — Tokyo, Osaka, Kyoto, Okinawa and beyond.",
+    footer_menu: "Menu",
+    footer_contact: "Contact",
+    footer_inquiry: "Inquiry Form",
+    footer_for_women: "For Women",
+    sticky_line: "💬 Contact via LINE",
+    sticky_register: "👤 Member Registration",
+  },
+  zh: {
+    nav_about: "关于我们",
+    nav_reason: "为何选择Lip",
+    nav_features: "服务特色",
+    nav_pricing: "价格方案",
+    nav_flow: "如何加入",
+    nav_faq: "常见问题",
+    nav_line: "💬 LINE联系",
+    nav_register: "👤 会员注册",
+    hero_badge: "会员制 · 精英专属 · 日本",
+    hero_h1: "在日本，与您共享<br><em>无与伦比的高尔夫</em><br>尊享体验",
+    hero_sub: "日本首家会员制高尔夫伴打配对服务。与经过严格筛选的女性高尔夫球员同场竞技——模特、网红、职业球员。",
+    hero_cta1: "申请会员资格",
+    hero_cta2: "了解更多",
+    banner1_tag: "首次体验保障方案",
+    banner1_incl: "（含税）",
+    banner1_title: "入会费 + 2个月会费<br>+ 配对费用",
+    banner1_note: "★ 若未配对到您满意的伴侣，全额退款保障",
+    banner2_title: "浏览我们的<br>高尔夫伴侣档案",
+    about_label: "— 关于 Golf Matching Lip",
+    about_sub: "专为赴日游客设计的日本首家精英高尔夫伴打服务",
+    about_p1: "Golf Matching Lip 提供日本前所未有的会员制高尔夫伴打服务，专为赴日的高端玩家量身打造。我们网络中的每位伴侣球员均经过严格的面对面面谈及背景调查。",
+    about_p2: "我们的伴侣包括Instagram网红、专业模特以及认证女性高尔夫球员——为您的球局带来无处可寻的独特体验与尊贵感。",
+    about_p3: "我们采用完全会员制+指名制系统。这意味着您可以从档案列表中亲自挑选心仪的伴侣——我们的礼宾专员负责安排所有事宜，让您专注享受高尔夫的乐趣。",
+    about_p4: "自开业以来，零投诉记录。在日本的顶级高尔夫体验，是我们对您的承诺。",
+    stat1: "满意度",
+    stat2: "投诉记录",
+    stat3: "覆盖日本地区",
+    reason_label: "— 为何选择 Lip",
+    tbl_other1: "其他服务A",
+    tbl_other2: "其他服务B",
+    tbl_row1_cat: "球局当天前",
+    tbl_row1_us_head: "全程礼宾支持。",
+    tbl_row1_us: "我们的工作人员直接与候选伴侣联系并处理所有日程安排。当天确认配对——有时仅需1小时。",
+    tbl_row1_a: "需要自行联系伴侣，耗时且不便。",
+    tbl_row1_b: "无专属礼宾。临时取消情况频发。",
+    tbl_row2_cat: "日程安排",
+    tbl_row2_us_head: "当天即可安排。",
+    tbl_row2_us: "伴侣资源充足，通常可在提前24小时的情况下完成安排。",
+    tbl_row2_a: "需提前充分规划，临时预订几乎不可能。",
+    tbl_row2_b: "代理介入缓慢，下雨取消无补偿。",
+    tbl_row3_cat: "使用目的",
+    tbl_row3_us_head: "全国覆盖，任意用途。",
+    tbl_row3_us: "从北海道到冲绳均可使用。私人球局、商务接待、竞技比赛及旅游球局均欢迎。可签订公司合同。",
+    tbl_row3_a: "区域覆盖有限，用途受限。",
+    tbl_row3_b: "仅限东京，仅私人球局。",
+    tbl_row4_cat: "满意度",
+    tbl_row4_us_head: "业内最高。",
+    tbl_row4_us: "自开业以来零投诉。对每位会员和伴侣的严格筛选确保了高质量的相遇体验。",
+    tbl_row4_a: "可能存在虚假档案，有安全隐患报告。",
+    tbl_row4_b: "无身份验证，隐私无法保障。",
+    feature_label: "— 服务特色",
+    feat1_title: "完全会员制 · 指名系统",
+    feat1_desc: "日本首家采用完整会员制+指名制的高尔夫伴打服务。成为会员后，您可亲自浏览并指名心仪的伴侣——模特、Instagram网红、职业球员——我们的团队负责安排一切。让您的高尔夫体验升华为非凡享受。",
+    feat2_title: "严格筛查 · 赴日游客安心保障",
+    feat2_desc: "所有会员和伴侣在注册前均须接受面对面面谈。我们制定严格准则以保障您的安全和隐私。服务由女性工作人员运营，无论男性会员还是女性会员均可放心参与。",
+    feat3_title: "全国可用 · 完美适配赴日游客",
+    feat3_desc: "我们的伴侣活跃于日本全国——北海道、关东（东京）、关西（大阪/京都）、中部、九州及冲绳。无论您的日本行程去哪里，顶级高尔夫体验触手可及。欢迎企业团体预订及旅游套餐。",
+    price_label: "— 课程与费用",
+    plan1_tier: "体验方案",
+    plan1_name: "首次保障",
+    plan_tax: "（含税）",
+    plan1_note: "入会费 + 2个月会费 + 1次配对费",
+    plan1_f1: "未配对到满意伴侣全额退款保障",
+    plan1_f2: "访问所有伴侣档案",
+    plan1_f3: "当天配对可用",
+    plan1_f4: "包含礼宾专员支持",
+    plan2_tier: "常规方案",
+    plan2_name: "月度会员",
+    plan2_note: "每月 · 初始方案后",
+    plan2_f1: "无限制伴侣指名",
+    plan2_f2: "优先日程安排",
+    plan2_f3: "覆盖日本全地区",
+    plan2_f4: "商务接待预订",
+    plan2_f5: "专属礼宾热线",
+    plan3_tier: "企业方案",
+    plan3_name: "团体与商务",
+    plan3_amount: "报价定制",
+    plan3_note: "多场球局 · 团体预订 · 合同",
+    plan3_f1: "团体可配多位伴侣",
+    plan3_f2: "商务接待套餐",
+    plan3_f3: "可签企业合同",
+    plan3_f4: "国际付款方式",
+    voice_label: "— 会员评价",
+    testi1_text: "我来东京出差期间安排了一场球局——礼宾专员在数小时内为我完成配对。伴侣魅力十足，能说一些英语，球场风景绝美。这种服务在我的国家根本不存在。",
+    testi1_author: "40多岁 · 男性 · 首次赴日游客",
+    testi2_text: "我每年都来冲绳打高尔夫度假。加入Lip以来，每场球局都成为我提前几个月就期待的事情。安全筛查让我完全放心。",
+    testi2_author: "50多岁 · M先生 · 冲绳常客",
+    testi3_text: "在京都附近为客户安排了一次商务高尔夫接待，选用了企业方案。伴侣专业、守时，为活动增添了令人难忘的亮点。客户非常满意。",
+    testi3_author: "40多岁 · K先生 · 企业预订",
+    safety_label: "— 安心保障",
+    safe1_title: "严格身份与背景核查",
+    safe1_desc: "每位会员和伴侣在获得平台访问权限前均须接受当面身份验证和背景调查。不存在匿名或未验证账户。",
+    safe2_title: "女性主导运营",
+    safe2_desc: "服务由女性工作人员运营，为所有参与者营造尊重、安全的环境——女性伴侣和男性会员均可信赖每次互动。",
+    safe3_title: "严格行为准则",
+    safe3_desc: "所有会员须同意并遵守我们的综合准则。任何违规行为将导致立即清退。确保每个人都能享有高质量、相互尊重的相遇体验。",
+    flow_label: "— 简单4步流程",
+    step1_title: "在线申请",
+    step1_desc: "通过表单或LINE提交会员申请。我们对所有申请进行个别审核。",
+    step2_title: "浏览档案",
+    step2_desc: "审核通过后，访问我们的独家伴侣档案列表，为您的球局提名心仪伴侣。",
+    step3_title: "配对与日程",
+    step3_desc: "我们的礼宾专员联系您选定的伴侣并确认日程。大多数情况下当天即可配对。",
+    step4_title: "享受球局",
+    step4_desc: "在球场与伴侣相遇，享受您在日本的顶级高尔夫体验。我们的工作人员全程为您服务。",
+    faq_label: "— 常见问题",
+    faq_items: [
+      ["海外游客可以加入吗？", "当然可以。Golf Matching Lip 欢迎赴日的国际会员。我们的礼宾团队可使用英语和中文进行预订、日程安排及服务支持。"],
+      ["如何付款？", "我们接受主要国际信用卡、银行转账，并可针对海外游客讨论其他付款方式。详情请通过LINE或询问表单联系我们。"],
+      ["是否有收入或资产要求？", "对于男性会员，我们要求年收入1,000万日元以上，或资产1亿日元以上。这确保了所有会员组成一个高质量、值得信赖的社区。"],
+      ["可以预订企业高尔夫接待活动吗？", "可以。我们全力支持企业团体预订。可安排多位伴侣、与特定球场协调并提供公司发票。请联系我们获取定制报价。"],
+      ["配对确认需要多长时间？", "大多数情况下可当天配对。提前预订通常在咨询后数小时内确认。"],
+      ["我的个人信息会保密吗？", "完全保密。我们绝不向第三方披露您的身份或个人信息。所有数据依据日本隐私法严格保密处理。"],
+    ],
+    cta_h2: "开启您的<br>日本专属高尔夫之旅",
+    cta_p: "立即申请会员资格。我们的礼宾团队将在24小时内回复，引导您完成简单的入会流程。",
+    cta_btn1: "申请会员资格",
+    cta_btn2: "通过LINE联系",
+    footer_desc: "日本顶级会员制高尔夫伴打配对服务。覆盖全国——东京、大阪、京都、冲绳及更多地区。",
+    footer_menu: "菜单",
+    footer_contact: "联系方式",
+    footer_inquiry: "询问表单",
+    footer_for_women: "女性专区",
+    sticky_line: "💬 LINE联系",
+    sticky_register: "👤 会员注册",
+  },
+  ja: {
+    nav_about: "初めての方へ",
+    nav_reason: "選ばれる理由",
+    nav_features: "サービスの特徴",
+    nav_pricing: "コース・料金",
+    nav_flow: "ご利用の流れ",
+    nav_faq: "よくある質問",
+    nav_line: "💬 LINEで問い合わせ",
+    nav_register: "👤 会員登録",
+    hero_badge: "完全会員制 · 指名制 · 日本全国",
+    hero_h1: "ワンランク上のゴルフの<br><em>お時間をお約束</em><br>致します。",
+    hero_sub: "完全会員制＆指名制のゴルフマッチングサービス。厳選された女性ゴルファー（モデル・インスタグラマー・プロゴルファー）との非日常のラウンドをご体感下さい。",
+    hero_cta1: "会員登録はこちら",
+    hero_cta2: "サービス詳細",
+    banner1_tag: "初回限定 保証プラン",
+    banner1_incl: "（税込）",
+    banner1_title: "入会金・会費2ヶ月分<br>・マッチング料金",
+    banner1_note: "★ 好みの女性とマッチングできなかった場合、全額返金いたします",
+    banner2_title: "ゴルフ女子一覧<br>はこちら",
+    about_label: "— ゴルフマッチングLipについて",
+    about_sub: "今までに無かった会員制ラウンドお誘いサービス",
+    about_p1: "ゴルフマッチングLipでは今までに無かった会員制ラウンドお誘いサービスをご提供しております。男性・女性全ての方と面談を行い、厳しい書査をクリアした厳選された会員様のみご登録可能となっております。",
+    about_p2: "インスタグラマーや、モデル活動をされている女性ゴルファーも多くご登録頂いている為、日常では味わえない非日常的なワクワクなゴルフのお時間をお約束致します。",
+    about_p3: "当サービスでは【完全会員制＋指名制】を取り入れ、プライベートゴルフを始め、接待ゴルフなど企業様にも安心してご利用頂けるワンランク上のVIPなゴルフお誘いサービスを御提供しております。",
+    about_p4: "過去にマッチングでのトラブルやご不満の声は無く、上質な出会いが保証されております。是非、ゴルフを通じて上質なラウンドをご体感下さい。",
+    stat1: "満足度",
+    stat2: "トラブル件数",
+    stat3: "対応エリア",
+    reason_label: "— 選ばれる理由",
+    tbl_other1: "他社サービスA",
+    tbl_other2: "他社サービスB",
+    tbl_row1_cat: "ラウンドまで",
+    tbl_row1_us_head: "運営がラウンド当日まで全てをサポート。",
+    tbl_row1_us: "男性会員様の御要望をお伺いし、担当コンシェルジュが、ご希望に沿った女性ゴルファーへご連絡。最短、1日でマッチング！",
+    tbl_row1_a: "ラウンド当日まで自分で連絡を取る必要がある。サクラもいる為、ラウンド決定まで無駄な時間や、お金を要します。",
+    tbl_row1_b: "個人での連絡が必要な為、連絡がなかなか来なかったり、ドタキャンなど当日まで不安になる事も…。",
+    tbl_row2_cat: "日程調整",
+    tbl_row2_us_head: "会員数が多い為、ご希望の日程でラウンドが可能！前日の急なお誘いもご対応可能！",
+    tbl_row2_us: "豊富な会員数により、希望の日程に合わせてラウンドが実現できます。",
+    tbl_row2_a: "日程や場所を確認等、全て自分で行う必要があり、エージェントが仲介に入らないので、急なリスケジュールや交渉に合えないこともある。",
+    tbl_row2_b: "日程や場所を確認し、持ち合わせ場所まで全て自分で行う必要があり、運営の対応が遅く、前日に雨天でのキャンセル、日程変更が出来ない。",
+    tbl_row3_cat: "利用目的",
+    tbl_row3_us_head: "全国展開している為、ご出張先や旅行先など、全国で利用可能！",
+    tbl_row3_us: "容姿・性格を合の厳しい審査をクリアされた、ハイレベルな女性ゴルファーが多数！プライベートゴルフは勿論、大切な方との接待ゴルフ・コンペでも利用可能！法人契約もご対応しております。",
+    tbl_row3_a: "地方での利用の場合、会員数のばらつきがある為、タイミングが合わないとラウンド出来ない。複数人の利用に向いていない、経費利用出来ない。",
+    tbl_row3_b: "サービス展開エリアは関東のみ。プライベートゴルフのみの利用。",
+    tbl_row4_cat: "満足度",
+    tbl_row4_us_head: "システム＆満足度が、他社アプリと大きく違います！",
+    tbl_row4_us: "想像を超える楽しい1日だった！そんなお声を多数頂き過去にトラブルやご不満の声はありません。満足度の高い高品質なサービスをご提供！",
+    tbl_row4_a: "エージェントが会員登録の審査を行わないため、偽名での登録もある。個人情報漏洩などのセキュリティーの懸念もあり。",
+    tbl_row4_b: "運営が会員登録の審査を行わない為、偽名での登録が出来る為実際と違う人が来た…。個人情報などのセキュリティーは確保されない。",
+    feature_label: "— サービスの特徴",
+    feat1_title: "完全会員制＆指名制",
+    feat1_desc: "業界初、完全会員制＆指名制を導入したワンランク上のラウンドお誘いサービス。ご希望のゴルフ女子（モデル、インスタグラマー、プロゴルファーetc…）シールレットなゴルフ女子をご指しラウンド頂ける為、非日常的なわくわくドキドキなラウンドの実現が可能です。",
+    feat2_title: "厳格な審査・安心のサービス",
+    feat2_desc: "当サービスは管理の上、適切を行なっております。会員様のご要望に寄り添いながら安全安全なサービスの御提供をお約束致します。女性スタッフによる運営を行っておりますので、男性は勿論、女性会員様にも安心してサービスをご利用頂けます。",
+    feat3_title: "全国対応・旅行先でも利用可能",
+    feat3_desc: "全国展開している為、ご出張先や旅行先など、全国で利用可能！容姿・性格を合の厳しい審査をクリアされた、ハイレベルな女性ゴルファーが多数！プライベートゴルフは勿論、大切な方との接待ゴルフ・コンペでも利用可能！",
+    price_label: "— コース・料金",
+    plan1_tier: "初回プラン",
+    plan1_name: "初回限定 保証プラン",
+    plan_tax: "（税込）",
+    plan1_note: "入会金・会費2ヶ月分・マッチング料金 込み",
+    plan1_f1: "好みの女性とマッチングできなかった場合、全額返金保証",
+    plan1_f2: "ゴルフ女子プロフィール一覧へのアクセス",
+    plan1_f3: "当日マッチング対応可能",
+    plan1_f4: "専任コンシェルジュによるサポート",
+    plan2_tier: "レギュラープラン",
+    plan2_name: "月額会員",
+    plan2_note: "月額 · 初回プラン後",
+    plan2_f1: "ゴルフ女子の指名制限なし",
+    plan2_f2: "優先日程調整",
+    plan2_f3: "全国対応",
+    plan2_f4: "接待ゴルフ・法人対応",
+    plan2_f5: "専任コンシェルジュライン",
+    plan3_tier: "法人プラン",
+    plan3_name: "グループ・法人",
+    plan3_amount: "お見積もり",
+    plan3_note: "複数ラウンド・グループ予約・契約",
+    plan3_f1: "複数名へのコンペ対応",
+    plan3_f2: "接待ゴルフパッケージ",
+    plan3_f3: "法人契約対応",
+    plan3_f4: "請求書発行対応",
+    voice_label: "— お客様の声",
+    testi1_text: "昨日の子めっちゃ気が利いていい子やったよ 車中もゴルフ中もバッチリ どこ連れてっても恥ずかしくない子やった ごはんまで行ってくれたよ",
+    testi1_author: "40代 男性",
+    testi2_text: "今回は沖縄で使用させてもらいました。お世話になります。今回も楽しい時間を過ごす事ができ車中やゴルフも楽しく過ごせました。沖縄ではもっと活性化すると思います。",
+    testi2_author: "40代 / M様",
+    testi3_text: "接待でご利用させて頂き、大変よいサービスで非常に助かりました。また機会があれば是非お願いしたいと思っています。今後ともよろしくお願い致します。",
+    testi3_author: "40代 / K様",
+    safety_label: "— 安心・安全な理由",
+    safe1_title: "本人確認・審査の徹底",
+    safe1_desc: "全ての会員様・ゴルフ女子に対して面談と身元確認を実施。匿名や未確認のアカウントは一切存在しません。",
+    safe2_title: "女性スタッフによる運営",
+    safe2_desc: "当サービスは女性スタッフが運営しており、全参加者に対して安全で敬意ある環境を提供しています。男女共に安心してご利用いただけます。",
+    safe3_title: "ガイドラインの厳守",
+    safe3_desc: "全会員はガイドラインに同意し、遵守する必要があります。違反は即座に退会処分となります。全員が高品質で敬意ある出会いを楽しめるよう努めております。",
+    flow_label: "— ご利用の流れ",
+    step1_title: "会員登録",
+    step1_desc: "フォームまたはLINEよりご申請ください。全ての申請を個別に審査いたします。",
+    step2_title: "ゴルフ女子を指名",
+    step2_desc: "承認後、専用プロフィール一覧にアクセスし、ご希望のゴルフ女子を指名してください。",
+    step3_title: "マッチング・日程調整",
+    step3_desc: "担当コンシェルジュがご指名のゴルフ女子へ連絡し、日程を確定。最短当日対応可能。",
+    step4_title: "ラウンドを楽しむ",
+    step4_desc: "コースでお会いし、ワンランク上のゴルフのお時間をお楽しみください。スタッフが終日サポートいたします。",
+    faq_label: "— よくあるご質問",
+    faq_items: [
+      ["男性の会員資格はありますか？", "男性ゴルファーの方には、年収や資産について一定の基準をクリア頂いた方のみご登録が可能となっております。完全会員制のため年収1000万以上、または資産1億円以上の基準を設けさせて頂いております。"],
+      ["身バレなど個人情報についての不安があります。", "当サービスを通じて知り合いになった方の個人情報は一切開示しておりません。安心してご利用下さい。"],
+      ["全国どこでも利用できますか？", "北海道・関東・関西・中部・九州・沖縄と全国に会員ゴルフ女子が在籍しております。旅行先や出張先でもご利用いただけます。"],
+      ["法人でも利用できますか？", "はい、法人契約も承っております。接待ゴルフや複数名でのコンペにも対応しています。詳細はお問い合わせください。"],
+      ["マッチングはどれくらいで確定しますか？", "最短当日のマッチングも可能です。前日のお誘いにも対応しております。"],
+      ["女性のゴルファーはどのような方ですか？", "インスタグラマー、モデル、プロゴルファーなど様々な女性ゴルファーが在籍しております。全員が面談と厳しい審査を通過した方のみ登録となっております。"],
+    ],
+    cta_h2: "ワンランク上の<br>ゴルフ体験を始めましょう",
+    cta_p: "まずはお気軽にお問い合わせください。24時間以内にコンシェルジュよりご連絡いたします。",
+    cta_btn1: "会員登録はこちら",
+    cta_btn2: "LINEで問い合わせ",
+    footer_desc: "日本初・完全会員制＆指名制のゴルフマッチングサービス。北海道・関東・関西・中部・九州・沖縄で展開中。",
+    footer_menu: "メニュー",
+    footer_contact: "お問い合わせ",
+    footer_inquiry: "お問い合わせフォーム",
+    footer_for_women: "女性の方はこちら",
+    sticky_line: "💬 LINEで問い合わせ",
+    sticky_register: "👤 会員登録",
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  document.documentElement.lang = lang === 'ja' ? 'ja' : lang === 'zh' ? 'zh' : 'en';
+
+  const t = T[lang];
+
+  // Update all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined && key !== 'faq_items') {
+      el.innerHTML = t[key];
+    }
+  });
+
+  // Update FAQ
+  buildFAQ(lang);
+
+  // Update "Most Popular" badge
+  const featured = document.querySelector('.pricing-card.featured');
+  if (featured) {
+    const badges = { en: 'Most Popular', zh: '最受欢迎', ja: '人気No.1' };
+    featured.setAttribute('data-badge', badges[lang]);
+  }
+}
+
+function buildFAQ(lang) {
+  const t = T[lang];
+  const list = document.getElementById('faqList');
+  list.innerHTML = '';
+  (t.faq_items || []).forEach(([q, a], i) => {
+    const item = document.createElement('div');
+    item.className = 'faq-item';
+    item.innerHTML = `
+      <div class="faq-q" onclick="toggleFAQ(this)">
+        <span class="q-mark">Q</span>
+        <span>${q}</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">${a}</div></div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function toggleFAQ(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+}
+
+// ─── SCROLL ANIMATIONS ───────────────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Immediately show elements already in viewport on load
+window.addEventListener('load', () => {
+  document.querySelectorAll('.fade-in').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) el.classList.add('visible');
+  });
+});
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+buildFAQ('en');
+</script>
+</body>
+</html>
